@@ -1,6 +1,6 @@
-import jwt from "@/libs/jwt";
 import type { NextFunction, Request, Response } from "express";
 import createHttpError from "http-errors";
+import jwt from "../libs/jwt";
 
 export async function AuthMiddleware(req: Request, res: Response, next: NextFunction) {
    try {

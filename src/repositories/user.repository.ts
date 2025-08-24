@@ -1,8 +1,8 @@
-import { RegisterDTO } from "@/app/(auth)/types/auth.dtos";
-import { IUser } from "@/app/(user)/types/user.type";
-import firebase from "@/libs/firebase/configs";
-import FirestoreService from "@/libs/firebase/database";
 import createHttpError from "http-errors";
+import FirestoreService from "../libs/firebase/database";
+import { RegisterDTO } from "../app/(auth)/types/auth.dtos";
+import { IUser } from "../app/(user)/types/user.type";
+import firebase from "../libs/firebase/configs";
 
 const userDB = new FirestoreService("users");
 

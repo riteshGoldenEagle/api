@@ -1,9 +1,9 @@
 import { Router } from "express";
 import LoginController from "./controllers/login/login.controller";
 import RegisterController from "./controllers/register/register.controller";
-import { AuthMiddleware } from "@/middlewares/auth.middleware";
 import LogoutController from "./controllers/logout/logout.controller";
 import RefreshTokenController from "./controllers/refresh-token/refresh-token.controller";
+import { AuthMiddleware } from "../../middlewares/auth.middleware";
 
 export default function authModule() {
    const routes = Router();

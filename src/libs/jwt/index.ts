@@ -2,7 +2,7 @@ import createHttpError from "http-errors";
 import { Response } from "express";
 import * as jsonwebtoken from "jsonwebtoken";
 import dotenv from "dotenv";
-import userRepository from "@/repositories/user.repository";
+import userRepository from "../../repositories/user.repository";
 dotenv.config();
 
 type TokenData = {

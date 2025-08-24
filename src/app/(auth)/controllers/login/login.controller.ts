@@ -1,9 +1,9 @@
 import type { NextFunction, Request, Response } from "express";
 import createHttpError from "http-errors";
-import userRepository from "@/repositories/user.repository";
 import { LoginDTO } from "../../types/auth.dtos";
 import { compare } from "bcrypt";
-import jwt from "@/libs/jwt";
+import userRepository from "../../../../repositories/user.repository";
+import jwt from "../../../../libs/jwt";
 
 async function LoginController(req: Request, res: Response, next: NextFunction) {
    try {

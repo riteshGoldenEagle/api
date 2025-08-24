@@ -1,8 +1,8 @@
 import createHttpError from "http-errors";
 import type { NextFunction, Request, Response } from "express";
 import { RegisterDTO } from "../../types/auth.dtos";
-import userRepository from "@/repositories/user.repository";
 import { genSalt, hash } from "bcrypt";
+import userRepository from "../../../../repositories/user.repository";
 
 async function RegisterController(req: Request, res: Response, next: NextFunction) {
    try {
