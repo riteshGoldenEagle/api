@@ -1,6 +1,6 @@
 import createHttpError from "http-errors";
 import type { NextFunction, Request, Response } from "express";
-import jwt from "../../../../libs/jwt";
+import jwt from "../../../libs/jwt";
 
 async function RefreshTokenController(req: Request, res: Response, next: NextFunction) {
    try {

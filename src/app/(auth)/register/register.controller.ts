@@ -1,9 +1,10 @@
 import createHttpError from "http-errors";
 import type { NextFunction, Request, Response } from "express";
-import { RegisterDTO } from "../../types/auth.dtos";
 import { genSalt, hash } from "bcrypt";
-import userRepository from "../../../../repositories/user.repository";
+import { RegisterDTO } from "../_types/auth.dtos";
+import AuthRepository from "../_repositories/auth.repository";
 
+const authRepository = new AuthRepository()
 async function RegisterController(req: Request, res: Response, next: NextFunction) {
    try {
       const body: RegisterDTO = req.body;
@@ -13,16 +14,15 @@ async function RegisterController(req: Request, res: Response, next: NextFunctio
       if (body.password !== body.confirmPassword) {
          return next(createHttpError.BadRequest("password and confirm password in match!"));
       }
-      const user = await userRepository.findByEmail({ email: body.email });
+      const user = await authRepository.findByUserEmail(body.email);
       if (user) {
          return next(createHttpError.BadRequest());
       }
       const salt = await genSalt();
       const hashedPassword = await hash(body.password, salt);
-      await userRepository.create({
+      await authRepository.createUser({
          email: body.email,
          password: hashedPassword,
-         createdAt: new Date(),
       });
       res.status(201).json({
          message: "Register successfully",

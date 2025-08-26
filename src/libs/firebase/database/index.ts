@@ -3,6 +3,7 @@ import {
   DocumentData,
   QueryDocumentSnapshot,
   WhereFilterOp,
+  FieldValue
 } from "firebase-admin/firestore";
 import firebase from "../configs";
 
@@ -17,16 +18,24 @@ export default class FirestoreService<T extends DocumentData> {
   // CREATE - Add a new document
   async create(data: T, id?: string): Promise<T & { id: string }> {
     try {
+      const timestamp = FieldValue.serverTimestamp(); // Firestore-managed time
+      const payload = {
+        ...data,
+        role:"USER",
+        createdAt: timestamp,
+        updatedAt: timestamp,
+      };
       let docRef;
       if (id) {
         docRef = this.collectionRef.doc(id);
-        await docRef.set(data);
+        await docRef.set(payload);
       } else {
-        docRef = await this.collectionRef.add(data);
+        docRef = await this.collectionRef.add(payload);
       }
+
       return {
         id: docRef.id,
-        ...data,
+        ...data, // return plain data
         createdAt: new Date(),
         updatedAt: new Date(),
       } as T & { id: string };

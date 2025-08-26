@@ -2,7 +2,7 @@ import createHttpError from "http-errors";
 import { Response } from "express";
 import * as jsonwebtoken from "jsonwebtoken";
 import dotenv from "dotenv";
-import userRepository from "../../repositories/user.repository";
+import userRepository from "../../app/(user)/_repositories/user.repository";
 dotenv.config();
 
 type TokenData = {
@@ -43,7 +43,7 @@ class JWT {
    verifyToken = async (token: string) => {
       try {
          const verifyUser: any = jsonwebtoken.verify(token, process.env.JWT_SECRET_KEY as string);
-         const user = await userRepository.findById({ id: verifyUser?.id });
+         const user = await userRepository.findByUserId({ id: verifyUser?.id });
          if (!user) {
             throw createHttpError.Unauthorized("User not found");
          }

@@ -1,19 +1,18 @@
 import type { NextFunction, Request, Response } from "express";
 import createHttpError from "http-errors";
-import { LoginDTO } from "../../types/auth.dtos";
+import { LoginDTO } from "../_types/auth.dtos";
 import { compare } from "bcrypt";
-import userRepository from "../../../../repositories/user.repository";
-import jwt from "../../../../libs/jwt";
+import jwt from "../../../libs/jwt";
+import AuthRepository from "../_repositories/auth.repository";
 
+const authRepository = new AuthRepository()
 async function LoginController(req: Request, res: Response, next: NextFunction) {
    try {
       const body: LoginDTO = req.body;
       if (!body || !body.email || !body.password) {
          throw new createHttpError.BadRequest();
       }
-      const result = await userRepository.findByEmail({
-         email: body.email,
-      });
+      const result = await authRepository.findByUserEmail(body.email);
       if (!result) {
          return next(createHttpError.NotFound("User not found"));
       }
